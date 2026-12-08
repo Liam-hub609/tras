@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彰化慢旅｜三天兩夜深度旅行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--green:#315b45;--sage:#dfe9dc;--cream:#f7f4ec;--orange:#d28a54;--ink:#24352c;--muted:#718075}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink)}
+header{position:sticky;top:0;z-index:1000;background:#f7f4ecef;backdrop-filter:blur(12px);border-bottom:1px solid #e6e1d5}
+.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;color:var(--green);letter-spacing:2px}.nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:14px}
+.hero{min-height:570px;background:linear-gradient(90deg,#20382dcc,#20382d44),url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white}
+.hero-inner{max-width:1120px;margin:auto;padding:80px 24px;width:100%}.eyebrow{letter-spacing:4px;color:#f1c79e;font-size:13px}.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.18;margin:18px 0;max-width:720px}.hero p{font-size:17px;line-height:1.9;max-width:580px;color:#f3f0e9}.btn{display:inline-block;margin-top:18px;background:var(--orange);color:#fff;text-decoration:none;padding:13px 23px;border-radius:30px;font-weight:700}
+.wrap{max-width:1120px;margin:auto;padding:78px 22px}.section-tag{color:var(--orange);font-size:13px;letter-spacing:3px;font-weight:700}.section-title{font-size:34px;margin:8px 0 14px;color:var(--green)}.lead{color:var(--muted);line-height:1.9;max-width:720px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}.feature{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #263c2810}.feature img{width:100%;height:190px;object-fit:cover}.feature div{padding:20px}.feature h3{margin:0 0 8px;color:var(--green)}.feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+.days{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}.day-btn{border:1px solid #cbd7c9;background:transparent;color:var(--green);padding:10px 18px;border-radius:24px;font:inherit;cursor:pointer}.day-btn.active{background:var(--green);color:white}
+.day-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.day-copy{background:white;border-radius:18px;padding:26px}.day-copy h3{font-size:24px;color:var(--green);margin:0 0 8px}.stop{padding:16px 0;border-bottom:1px solid #edf0e9;display:grid;grid-template-columns:68px 1fr;gap:12px}.stop:last-child{border:0}.time{color:var(--orange);font-weight:900}.stop h4{margin:0 0 5px}.stop p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}.mapbox{position:sticky;top:85px}.mapnote{font-size:13px;color:var(--muted);margin:9px 0}#map{height:490px;border-radius:18px;box-shadow:0 8px 24px #263c2815}
+.budget{background:var(--sage)}.budget-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.budget-card{background:#fff;padding:22px;border-radius:16px}.budget-card span{color:var(--muted);font-size:13px}.budget-card strong{display:block;font-size:22px;color:var(--green);margin-top:8px}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.tip{background:white;border-radius:16px;padding:22px;line-height:1.8}.tip b{color:var(--green)}
+footer{background:#263e31;color:#e9eee7;padding:36px 22px;text-align:center;font-size:13px;line-height:1.9}footer a{color:#f2c79e}
+@media(max-width:760px){.nav a{margin-left:10px;font-size:12px}.feature-grid,.day-panel,.budget-cards,.tips{grid-template-columns:1fr}.mapbox{position:static}#map{height:360px}.wrap{padding:55px 18px}.hero{min-height:500px}}
+</style></head>
+<body>
+<header><nav class="nav"><div class="logo">CHANGHUA JOURNEY</div><div><a href="#about">旅程特色</a><a href="#itinerary">行程規劃</a><a href="#map-section">旅遊地圖</a><a href="#budget">預算資訊</a></div></nav></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">3 DAYS · 2 NIGHTS · TAIWAN</div><h1>慢遊彰化，<br>收藏日常風景。</h1><p>從城市鐵道、鹿港老街到田尾花鄉，三天兩夜走訪彰化的人文故事與自然風景，安排一趟有文化、有美食，也有慢步調的旅行。</p><a class="btn" href="#itinerary">探索三日行程　↓</a></div></section>
+<section class="wrap" id="about"><div class="section-tag">TRAVEL HIGHLIGHTS</div><h2 class="section-title">這趟旅程的三種風景</h2><p class="lead">依照地理區域安排每日主題，減少跨區往返，讓旅行更輕鬆，也能深入認識彰化特色。</p>
+<div class="feature-grid">
+<article class="feature"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80" alt="綠意山林"><div><h3>DAY 01｜城市與鐵道</h3><p>走訪扇形車庫、八卦山大佛與天空步道，從鐵道文化認識彰化市。</p></div></article>
+<article class="feature"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=80" alt="傳統街屋"><div><h3>DAY 02｜鹿港古鎮</h3><p>漫步老街、天后宮與龍山寺，欣賞傳統街屋、廟宇和工藝文化。</p></div></article>
+<article class="feature"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80" alt="花卉"><div><h3>DAY 03｜田尾花鄉</h3><p>走進田尾公路花園，在花卉與園藝景觀中享受悠閒的旅程尾聲。</p></div></article>
+</div></section>
+<section class="wrap" id="itinerary"><div class="section-tag">THE ITINERARY</div><h2 class="section-title">三天兩夜行程安排</h2><p class="lead">點選日期切換每日行程。時間為建議安排，可依交通班次、天候與個人步調調整。</p>
+<div class="days"><button class="day-btn active" data-day="0">DAY 01　彰化市</button><button class="day-btn" data-day="1">DAY 02　鹿港</button><button class="day-btn" data-day="2">DAY 03　田尾</button></div>
+<div class="day-panel"><div class="day-copy" id="day-content"></div><div class="mapbox" id="map-section"><div id="map"></div><p class="mapnote">地圖標記為行程景點示意位置；實際移動路線與時間請依導航及當日交通狀況確認。</p></div></div>
+</section>
+<section class="budget" id="budget"><div class="wrap"><div class="section-tag">TRAVEL BUDGET</div><h2 class="section-title">旅費預算參考</h2><p class="lead">以下以每人估算，實際費用會依出發地、住宿日期、人數與交通方式不同而調整。</p><div class="budget-cards">
+<div class="budget-card"><span>交通費</span><strong>NT$400–900</strong></div><div class="budget-card"><span>住宿兩晚</span><strong>NT$1,600–2,800</strong></div><div class="budget-card"><span>餐飲費</span><strong>NT$900–1,200</strong></div><div class="budget-card"><span>景點體驗</span><strong>NT$0–400</strong></div></div><h3 style="color:var(--green);margin-top:28px">預估總額：NT$2,900–5,300／人</h3></div></section>
+<section class="wrap"><div class="section-tag">TRAVEL NOTES</div><h2 class="section-title">出發前的小提醒</h2><div class="tips"><div class="tip"><b>交通安排</b><br>彰化景點分布較廣，部分地區公車班次有限。建議先查詢台鐵、客運與公車時刻，必要時安排計程車或由家人接送。</div><div class="tip"><b>開放時間</b><br>扇形車庫、觀光工廠及藝術空間可能有休館日，出發前請以官方公告為準。</div><div class="tip"><b>天候準備</b><br>田尾以戶外散步為主，請準備防曬用品、雨具與飲用水，依天氣調整停留時間。</div><div class="tip"><b>住宿建議</b><br>第一晚可住彰化市區，第二晚可住鹿港或彰化市區；請選擇合法旅宿並由家人協助確認。</div></div></section>
+<footer>彰化慢旅｜三天兩夜深度旅行<br>資料參考：<a href="https://tourism.chcg.gov.tw/" target="_blank">彰化縣旅遊資訊網</a>、<a href="https://www.taiwan.net.tw/m1.aspx?sNo=0001113" target="_blank">交通部觀光署</a><br>本網站為課堂作業示範；營業時間、票價與交通資訊請以官方最新公告為準。</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const days = [{"day": "DAY 1", "title": "彰化市區・鐵道與山城風景", "intro": "從彰化市區出發，認識鐵道文化，再到八卦山欣賞城市景色。", "stops": [["10:00", "彰化扇形車庫", "欣賞保存中的扇形車庫與火車頭，認識彰化的鐵道歷史。", "彰化市彰美路一段1號"], ["12:00", "彰化市區午餐", "安排彰化肉圓、爌肉飯等在地小吃，感受地方飲食特色。", "彰化市區"], ["14:00", "八卦山大佛風景區", "參觀地標大佛，沿周邊步道散步、欣賞市景。", "彰化市溫泉路31號"], ["16:00", "八卦山天空步道", "沿步道欣賞綠意與景觀，拍照留念。", "八卦山大佛周邊"], ["18:00", "晚餐與住宿 Check-in", "回市區用餐，入住彰化市區或鹿港周邊住宿。", "建議住宿區域：彰化市／鹿港"]]}, {"day": "DAY 2", "title": "鹿港小鎮・古蹟與工藝", "intro": "走進鹿港老街巷弄，體驗傳統建築、信仰文化與玻璃工藝。", "stops": [["09:30", "台灣玻璃館", "認識玻璃工藝與展品，適合安排室內參觀。", "彰化縣鹿港鎮鹿工南四路30號"], ["11:30", "鹿港老街", "漫步古街，欣賞紅磚街屋、傳統店舖並品嘗小吃。", "彰化縣鹿港鎮瑤林街、埔頭街一帶"], ["13:30", "鹿港天后宮", "參觀鹿港重要信仰中心，了解地方宗教文化。", "彰化縣鹿港鎮中山路430號"], ["15:00", "鹿港龍山寺", "欣賞古蹟建築與木雕、石雕等傳統工藝。", "彰化縣鹿港鎮金門巷81號"], ["16:30", "桂花巷藝術村", "欣賞藝術創作與特色小店，感受老屋新生。", "彰化縣鹿港鎮桂花巷"]]}, {"day": "DAY 3", "title": "田尾花鄉・慢活與綠意", "intro": "以花卉、園藝與戶外散步作為旅程收尾，享受彰化田園風光。", "stops": [["09:30", "田尾公路花園", "走訪花卉園藝店與綠色街景，認識田尾花卉產業。", "彰化縣田尾鄉民生路一帶"], ["11:30", "怡心園", "在園區散步休息，感受田尾悠閒的生活步調。", "彰化縣田尾鄉民族路一段156號"], ["12:30", "田尾在地午餐", "安排簡餐或在地小吃，保留彈性用餐時間。", "田尾鄉周邊"], ["14:00", "田尾自行車／園區慢遊", "依體力選擇步行或合適的園區代步方式，欣賞花田景觀。", "田尾公路花園周邊"], ["16:00", "返程", "整理行李，搭乘預約接駁／客運轉乘或由家人接送返家。", "依出發地安排"]]}];
+const dayStops = [
+[{n:"彰化扇形車庫",lat:24.0784,lng:120.5408},{n:"彰化市區午餐",lat:24.0717,lng:120.5428},{n:"八卦山大佛",lat:24.0794,lng:120.5507},{n:"八卦山天空步道",lat:24.0798,lng:120.5517}],
+[{n:"台灣玻璃館",lat:24.0636,lng:120.4144},{n:"鹿港老街",lat:24.0567,lng:120.4332},{n:"鹿港天后宮",lat:24.0568,lng:120.4345},{n:"鹿港龍山寺",lat:24.0508,lng:120.4308},{n:"桂花巷藝術村",lat:24.0558,lng:120.4324}],
+[{n:"田尾公路花園",lat:23.8970,lng:120.5245},{n:"怡心園",lat:23.8910,lng:120.5240},{n:"田尾周邊",lat:23.8890,lng:120.5260}]
+];
+const map=L.map('map').setView([23.99,120.48],10);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+let markers=[];
+function showDay(i){
+ document.getElementById('day-content').innerHTML=`<h3>${days[i].title}</h3><p style="color:#718075;line-height:1.8">${days[i].intro}</p>`+
+ days[i].stops.map(s=>`<div class="stop"><div class="time">${s[0]}</div><div><h4>${s[1]}</h4><p>${s[2]}<br><small>${s[3]}</small></p></div></div>`).join('');
+ document.querySelectorAll('.day-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+ markers.forEach(m=>map.removeLayer(m));markers=[];
+ const pts=dayStops[i];
+ pts.forEach((p,j)=>{const m=L.marker([p.lat,p.lng]).addTo(map).bindPopup(`<b>${j+1}. ${p.n}</b>`);markers.push(m)});
+ const bounds=L.latLngBounds(pts.map(p=>[p.lat,p.lng]));map.fitBounds(bounds,{padding:[35,35]});
+}
+document.querySelectorAll('.day-btn').forEach(b=>b.addEventListener('click',()=>showDay(Number(b.dataset.day))));
+showDay(0);
+</script></body></html>
